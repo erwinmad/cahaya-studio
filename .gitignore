@@ -1,0 +1,43 @@
+.DS_Store
+node_modules/
+.hyperframes/
+.remotion/
+/renders/
+.cache/
+series/*/renders/*
+!series/*/renders/README.md
+series/*/render/*
+!series/*/render/README.md
+!series/*/render/THUMBNAIL.md
+snapshots/
+.env
+out.wav
+sfx-library/*
+!sfx-library/CREDITS.md
+
+# Generated GeografIna media and visual previews
+series/*/branding/preview-h4/
+series/*/branding/opening-frames/
+series/*/branding/opening-frames-full-scene/
+series/*/branding/pratinjau.png
+series/*/pratinjau/
+series/*/season/**/review/
+series/*/season/**/shorts/.hyperframes/
+series/*/season/**/shorts/assets/*.wav
+series/*/season/**/assets/*.wav
+series/*/season/**/assets/*.mp3
+**/*.mp4
+**/*.webm
+**/*.mov
+**/*.wav
+
+# Repository cahaya-studio ini menyimpan skill GeografIna saja.
+# Semua artefak project induk tetap berada di work tree lokal, tetapi tidak
+# masuk ke commit atau push.
+/*
+!.gitignore
+!.agents/
+!.agents/skills/
+/.agents/skills/*
+!.agents/skills/geografina/
+!.agents/skills/geografina/**

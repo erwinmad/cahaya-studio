@@ -1,0 +1,90 @@
+<template>
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('assets/fonts/PlusJakartaSans-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('assets/fonts/PlusJakartaSans-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+    #root {
+      position: absolute; inset: 0; overflow: hidden; color: #153d33; background: #f6f8ed;
+      font-family: 'Plus Jakarta Sans', sans-serif; pointer-events: none;
+    }
+    .geo-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .geo-title-block {
+      position: absolute; inset: 308px 326px auto 130px; z-index: 2;
+      padding: 18px 8px 22px 3px;
+    }
+    .geo-brand {
+      display: inline-flex; align-items: center; margin-bottom: 29px;
+      padding-right: 28px; background: #296657;
+      clip-path: polygon(0 0, calc(100% - 21px) 0, 100% 21px, 100% 100%, 0 100%);
+    }
+    .geo-brand img { width: 108px; height: 78px; flex: none; padding: 2px 7px; background: #f2e6c8; }
+    .geo-edition { margin: 0 0 0 17px; color: #fff2d7; font-size: 36px; font-weight: 800; letter-spacing: -.04em; }
+    .geo-category { color: #f3cb78; font-weight: 700; }
+    .geo-title { clip-path: inset(0 0% 0 0); margin: 0; font-weight: 800; font-size: @@SIZE@@px; letter-spacing: -.059em; line-height: 1.00; text-wrap: balance; overflow-wrap: anywhere; }
+    .geo-title:not(:has(.geo-headline)), .geo-headline { color: #143c30; }
+    .geo-headline { display: block; }
+    .geo-deck {
+      display: block; margin-top: 19px; max-width: 12em; color: #37554b;
+      font-weight: 700; font-size: clamp(41px, .56em, 62px); letter-spacing: -.038em; line-height: 1.10;
+    }
+    .geo-title-rule { width: 144px; height: 5px; margin-top: 25px; transform-origin: left center; background: #5f9b76; }
+    .geo-landscape-art {
+      position: absolute; top: 441px; right: 17px; width: 418px; height: 394px;
+      object-fit: contain; object-position: center right;
+    }
+    .geo-art { position: absolute; left: -25px; top: 820px; width: 1130px; height: 778px; }
+    .geo-leader { fill: none; stroke: #3a3028; stroke-width: 1.5; stroke-dasharray: 1; }
+    .geo-callout circle { fill: #3a3028; stroke: #f6ecd4; stroke-width: 2; }
+    .geo-label { fill: #3a3028; stroke: #f6ecd4; stroke-width: 5; paint-order: stroke; font-size: 25.5px; font-weight: 800; letter-spacing: .045em; }
+    .geo-emblem {
+      position: absolute; inset: 305px 116px auto auto; width: 106px; height: 106px; z-index: 2;
+      display: grid; place-items: center; border-radius: 24px;
+      background: #fffdf4; border: 2px solid #d9e4ce;
+    }
+    .geo-emblem img { width: 76px; height: 82px; object-fit: contain; }
+  </style>
+  <div id="root" data-composition-id="opening-geografina" data-width="1080" data-height="1920">
+    <svg class="geo-grid" viewBox="0 0 1080 1920" aria-hidden="true">
+      <defs>
+        <pattern id="geo-lattice" width="56" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#897f64"/><circle cx="30" cy="18" r="1.6" fill="#897f64"/></pattern>
+        <path id="geo-contour" d="M-70 437C106 423 194 324 312 299S549 351 672 285 797 86 963 57 1090 61 1170 5"/>
+      </defs>
+      <path fill="#f6f8ed" d="M0 0h1080v1920H0z"/>
+      <ellipse cx="551" cy="1257" rx="493" ry="398" fill="#edf3e2"/>
+      <g data-layout-allow-overflow fill="none" stroke="#82a689" stroke-width="2" opacity=".20">
+        <use href="#geo-contour" y="-45"/><use href="#geo-contour" y="-20"/><use href="#geo-contour" y="5"/>
+      </g>
+    </svg>
+    <header class="geo-title-block">
+      <div class="geo-brand">
+        <img src="assets/logo-isometrik.svg" alt="">
+        <p class="geo-edition">GeografIna <span class="geo-category">@@CATEGORY@@</span></p>
+      </div>
+      <h1 class="geo-title">@@TITLE@@</h1>
+      <div class="geo-title-rule" aria-hidden="true"></div>
+    </header>
+    @@LANDSCAPE@@
+    @@EMBLEM@@
+    @@MAP@@
+  </div>
+  <script>
+    window.__timelines ??= {};
+    const timeline = gsap.timeline({ paused: true });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      timeline.from('.geo-brand', { opacity: 0, x: -15, duration: .26, ease: 'power3.out' }, 0);
+      timeline.from('.geo-title', { clipPath: 'inset(0 100% 0 0)', x: -11, duration: .39, ease: 'power3.out' }, .12);
+      timeline.from('.geo-title-rule', { scaleX: 0, duration: .40, ease: 'power3.out' }, .18);
+      if (document.querySelector('.geo-landscape-art')) {
+        timeline.from('.geo-landscape-art', { opacity: 0, y: 12, duration: .42, ease: 'power3.out' }, .29);
+      }
+      timeline.from('.geo-art', { y: 22, duration: .42, ease: 'power3.out' }, .32);
+      document.querySelectorAll('.geo-callout').forEach((callout, index) => {
+        const start = .72 + index * .18;
+        timeline.from(callout.querySelector('circle'), { opacity: 0, duration: .13, ease: 'power2.out' }, start);
+        timeline.from(callout.querySelector('.geo-leader'), { strokeDashoffset: 1, duration: .22, ease: 'power2.out' }, start + .08);
+        timeline.from(callout.querySelector('text'), { opacity: 0, duration: .18, ease: 'power2.out' }, start + .23);
+      });
+    }
+    window.__timelines['opening-geografina'] = timeline;
+  </script>
+</template>
